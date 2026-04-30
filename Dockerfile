@@ -1,6 +1,11 @@
-FROM nvcr.io/nvidia/l4t-pytorch:r36.2.0-pth2.1-py3
+FROM nvcr.io/nvidia/l4t-jetpack:r36.2.0
 
 WORKDIR /workspace
+
+# install python + pip
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 
