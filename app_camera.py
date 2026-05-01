@@ -1,4 +1,29 @@
 import PySpin
+
+system = PySpin.System.GetInstance()
+cam_list = system.GetCameras()
+
+print("Cameras detected:", cam_list.GetSize())
+
+cam = cam_list.GetByIndex(0)
+cam.Init()
+cam.BeginAcquisition()
+
+img = cam.GetNextImage()
+print("Frame captured:", not img.IsIncomplete())
+
+img.Release()
+cam.EndAcquisition()
+cam.DeInit()
+
+cam_list.Clear()
+system.ReleaseInstance()
+
+
+
+
+
+import PySpin
 import numpy as np
 import cv2
 from ultralytics import YOLO
